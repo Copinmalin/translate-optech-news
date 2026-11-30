@@ -59,7 +59,7 @@ Exchange, et les changements notables dans les projets populaires d’infrastruc
   Schmidt a donné une présentation sur les frais de transaction Bitcoin lors du premier briefing d’Optech axé sur les dirigeants. La [vidéo
   de sa présentation][vid return to fees] est désormais disponible. {{return-to-fees}}
 
-## Engagements proposés de sorties de transaction
+## Proposition d'engagements de sorties de transaction
 
 L’opcode [proposé][bip-coshv] `OP_CHECKOUTPUTSHASHVERIFY` permet à une adresse Taproot de s’engager envers un ou plusieurs tapscripts qui
 exigent que la transaction qui les dépense inclue un certain ensemble de sorties, une technique que les chercheurs en protocoles
@@ -309,7 +309,7 @@ l’auteur.
 [updated qr paragraph]: /en/bech32-sending-support/#qrcode-edit
 [optech twitter]: https://twitter.com/bitcoinoptech
 [optech contributors]: /en/about/#contributors
-[section spéciale de ce bulletin à propos de la proposition]: #engagements-proposés-de-sorties-de-transaction
+[section spéciale de ce bulletin à propos de la proposition]: #proposition-dengagements-de-sorties-de-transaction
 [bech32 series]: /en/bech32-sending-support/
 [le bulletin #32]: /fr/newsletters/2019/02/05/#miniscript
 [le bulletin #18]: /fr/newsletters/2018/10/23/#deux-articles-publies-sur-l-ecdsa-multipartite-rapide
