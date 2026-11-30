@@ -83,7 +83,7 @@ changements notables dans les projets d'infrastructure Bitcoin populaires.
     font rarement l'actualité sauf quand quelque chose tourne mal---nous voulions donc saisir cette occasion pour rappeler aux lecteurs que
     les tests restent une partie active et importante du développement de Bitcoin Core.
 
-  - *Projet de passer par défaut aux adresses de réception bech32 :* comme mentionné dans la section *nouvelles* du [Bulletin #40][], les
+  - *Projet de passer par défaut aux adresses de réception bech32 :* comme mentionné dans la section *nouvelles* du [Bulletin #40][le bulletin #40], les
     notes de version annoncent l'intention du projet de passer par défaut aux adresses d'envoi bech32 soit dans la prochaine version majeure
     (0.19, [prévue vers novembre 2019][0.19 release schedule]) soit dans la version suivante (prévue environ un an plus tard). La date la
     plus proche est la cible actuelle.
@@ -99,7 +99,7 @@ changements notables dans les projets d'infrastructure Bitcoin populaires.
   dans ce bulletin, bien que nous ayons modifié un peu d'autre texte dans ce bulletin pour refléter la publication des propositions. Nous
   prévoyons de fournir une couverture complète la semaine prochaine.
 
-## Prise en charge de l'envoi bech32
+## Prise en charge de l'envoi vers Bech32
 
 *8e semaine sur 24. Jusqu'au deuxième anniversaire du verrouillage du soft fork segwit le 24 août 2019, le Bulletin Optech contiendra cette
 section hebdomadaire qui fournit des informations pour aider les développeurs et organisations à mettre en œuvre la prise en charge de
@@ -136,9 +136,9 @@ wiki page for changes -->{% endcomment %}
 
 {% include linkers/issues.md issues="15487,15764,15323,15141,1888" %}
 [0.18.0]: https://bitcoincore.org/bin/bitcoin-core-0.18.0/
-[snap package]: https://snapcraft.io/bitcoin-core
+[paquet Snap]: https://snapcraft.io/bitcoin-core
 [0.19 release schedule]: https://github.com/bitcoin/bitcoin/issues/15940
-[c-lightning plugin repository]: https://github.com/lightningd/plugins
+[dépôt de plugins C-Lightning]: https://github.com/lightningd/plugins
 [cl autopilot]: https://github.com/lightningd/plugins/tree/master/autopilot
 [0.18 notes]: https://bitcoincore.org/en/releases/0.18.0/
 [psbt documentation]: https://github.com/bitcoin/bitcoin/blob/master/doc/psbt.md
@@ -150,6 +150,7 @@ wiki page for changes -->{% endcomment %}
 [tapscript]: https://github.com/sipa/bips/blob/bip-schnorr/bip-tapscript.mediawiki
 [tap ref]: https://github.com/sipa/bitcoin/commits/taproot
 [bech32 series]: /en/bech32-sending-support/
-[le bulletin #40]: /en/newsletters/2019/04/02/#bitcoin-core-schedules-switch-to-default-bech32-receiving-addresses
-[output script descriptors]: https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
+[le bulletin #40]: /fr/newsletters/2019/04/02/#bitcoin-core-planifie-le-passage-aux-adresses-de-reception-bech32-par-defaut
+[descripteurs de script de sortie]: https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
 [hwi]: https://github.com/bitcoin-core/HWI
+[newsletter #40]: /fr/newsletters/2019/04/02/#bitcoin-core-planifie-le-passage-aux-adresses-de-reception-bech32-par-defaut

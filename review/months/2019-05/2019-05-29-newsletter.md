@@ -35,7 +35,7 @@ Exchange, et les changements notables dans les projets populaires d’infrastruc
   - *Pile finale vide :* dans les scripts legacy, segwit, et proposés [bip-tapscript][], un script est évalué avec succès s’il contient
     exactement[^legacy-cleanstack] un élément qui est *vrai*. Russell O'Connor a [soulevé][emptystack1] un point qu’il a [déjà soulevé
     auparavant][emptystack0] et a demandé que cette opportunité soit saisie pour exiger que tapscript ne soit évalué avec succès que s’il se
-    termine avec une pile vide. Pieter Wuille a [répondu][emptystack reply] que son travail sur [miniscript][] (voir le [Bulletin #32][]) a
+    termine avec une pile vide. Pieter Wuille a [répondu][emptystack reply] que son travail sur [miniscript][] (voir le [Bulletin #32][le bulletin #32]) a
     montré que, pour le sous-ensemble de scripts que miniscript créera, ce changement de sémantique n’économiserait au plus que 0,25 vbytes
     par tapscript. De plus, bien que ce changement puisse simplifier le développement pour quiconque écrit des scripts à la main, il est un
     peu risqué car tous les guides de développement sur Script écrits à ce jour enseignent que les scripts doivent se terminer avec une
@@ -95,17 +95,21 @@ distribuer les paiements effectifs que lorsque les frais sont plus faibles. D’
 rédaction, toute personne assez patiente pour attendre une semaine qu’une transaction soit confirmée (comme la transaction de distribution
 ci-dessus) peut économiser significativement sur les frais. Examinons l’exemple ci-dessus dans ce contexte. Pour rendre les comparaisons
 ultérieures avec Taproot plus équitables, nous supposerons qu’une certaine forme d’agrégation de clés et de signatures est utilisée, telle
-que [MuSig][] ou (en théorie) l’ECDSA multipartite (voir le [Bulletin #18][]).
+que [MuSig][] ou (en théorie) l’ECDSA multipartite (voir le [Bulletin #18][le bulletin #18]).
 
 {% assign p2wpkh = "Une transaction dépensant une entrée P2WPKH vers deux sorties P2WPKH" %}
 {% assign batched11 = "Une transaction dépensant une entrée P2WPKH vers onze sorties P2WPKH, soit 9*(8+1+22) octets de plus que la transaction P2WPKH à deux sorties" %}
 {% assign batched10 = "Une transaction dépensant une entrée P2WPKH vers dix sorties P2WPKH, soit 8*(8+1+22) octets de plus que la transaction P2WPKH à deux sorties" %}
 
-| | Paiements individuels | Paiement groupé | S’engager maintenant, distribuer plus tard | |-|-|-|-| | Transactions immédiates (frais
-élevés) | 10x<abbr title="{{p2wpkh}}">141 vbytes</abbr> | 1x<abbr title="{{batched11}}">420 vbytes</abbr> | 1x<abbr title="{{p2wpkh}}">141
-vbytes</abbr> | | Coût à 0.00142112 BTC/KvB | 0.00204641 | 0.00059687 | 0.00020037 | | Transactions différées (frais faibles) | --- | --- |
-1x<abbr title="{{batched10}}">389 vbytes</abbr> | | Coût à 0.00001014 BTC/KvB | --- | --- | 0.00000394 | | Total vbytes | 1,410 | 420 | 530
-| | Coût total | 0.00204641 | 0.00059687 | 0.00020431 | | **Économies par rapport à la colonne précédente** | --- | **71%** | **66%** |
+| | Paiements individuels | Paiement groupé | S’engager maintenant, distribuer plus tard |
+|-|-|-|-|
+| Transactions immédiates (frais élevés) | 10x<abbr title="{{p2wpkh}}">141 vbytes</abbr> | 1x<abbr title="{{batched11}}">420 vbytes</abbr> | 1x<abbr title="{{p2wpkh}}">141 vbytes</abbr> |
+| Coût à 0.00142112 BTC/KvB | 0.00204641 | 0.00059687 | 0.00020037 |
+| Transactions différées (frais faibles) | --- | --- | 1x<abbr title="{{batched10}}">389 vbytes</abbr> |
+| Coût à 0.00001014 BTC/KvB | --- | --- | 0.00000394 |
+| Total vbytes | 1,410 | 420 | 530 |
+| Coût total | 0.00204641 | 0.00059687 | 0.00020431 |
+| **Économies par rapport à la colonne précédente** | --- | **71%** | **66%** |
 
 Nous voyons que ce type de paiement différé sans confiance peut permettre une économie de 66% par rapport au batching de paiements et de 90%
 par rapport à l’envoi de paiements séparés. Notez que les économies pourraient être encore plus importantes pendant des périodes de plus
@@ -185,7 +189,7 @@ Globalement, COSHV semble fournir une méthode simple (mais ingénieuse) pour pe
 peuvent finalement être envoyés. Dans le bulletin de la semaine prochaine, nous examinerons d’autres façons dont COSHV pourrait être utilisé
 pour améliorer l’efficacité, la confidentialité, ou les deux.
 
-## Prise en charge de l’envoi vers Bech32
+## Prise en charge de l'envoi vers Bech32
 
 *Semaine 11 sur 24 dans une [série][bech32 series] sur la manière de permettre aux personnes que vous payez d’accéder à tous les avantages
 de segwit.*
@@ -268,21 +272,23 @@ l’auteur.
 
 ## Notes de bas de page
 
-[^legacy-cleanstack]: Segwit v0 (P2WSH) et la proposition Tapscript exigent que la pile finale ne contienne qu’un seul élément *vrai* pour
-réussir. Cela s’appelle la règle *cleanstack*. Le script legacy pour les sorties nues et les sorties P2SH permet à la pile de contenir
-plusieurs éléments et de réussir tant que l’élément au sommet de la pile à sa terminaison est *vrai*. Cependant, les transactions legacy qui
-n’ont pas une pile propre ne seront ni relayées ni minées par la politique par défaut du mempool de Bitcoin Core. La règle cleanstack aide à
-réduire la malléabilité des transactions car tout ajout ou suppression d’éléments superflus dans un scriptSig ou un witness changera le taux
-de frais d’une transaction et (pour les transactions legacy) son txid.
+[^legacy-cleanstack]:
+    Segwit v0 (P2WSH) et la proposition Tapscript exigent que la pile finale ne contienne qu’un seul élément *vrai* pour
+    réussir. Cela s’appelle la règle *cleanstack*. Le script legacy pour les sorties nues et les sorties P2SH permet à la pile de contenir
+    plusieurs éléments et de réussir tant que l’élément au sommet de la pile à sa terminaison est *vrai*. Cependant, les transactions legacy qui
+    n’ont pas une pile propre ne seront ni relayées ni minées par la politique par défaut du mempool de Bitcoin Core. La règle cleanstack aide à
+    réduire la malléabilité des transactions car tout ajout ou suppression d’éléments superflus dans un scriptSig ou un witness changera le taux
+    de frais d’une transaction et (pour les transactions legacy) son txid.
 
-[^taproot-pubkeys]: Le format proposé des adresses Taproot (adresses segwit v1) inclut directement une clé publique dans l’adresse, donc
-quiconque dispose d’un ensemble d’adresses Taproot peut les utiliser pour créer une clé publique agrégée. Cependant, certains utilisateurs
-peuvent créer des adresses Taproot à l’aide de clés publiques pour lesquelles personne ne possède (ou ne peut plausiblement générer) la clé
-privée correspondante. Pour cette raison, toute personne créant des clés publiques agrégées ne devrait probablement pas supposer que les
-adresses Taproot sont elles-mêmes des clés publiques et devrait collecter des clés publiques séparées. De plus, il est probablement
-préférable de ne pas réutiliser la même clé publique à plus d’un endroit dans Bitcoin. Nous omettons les étapes supplémentaires de collecte
-des clés publiques dans les exemples de ce bulletin afin de simplifier les descriptions de COSHV. Veuillez envisager de consulter un expert
-Bitcoin avant de mettre en œuvre les protocoles que vous lisez dans les pages de ce bulletin ou n’importe où ailleurs sur Internet.
+[^taproot-pubkeys]:
+    Le format proposé des adresses Taproot (adresses segwit v1) inclut directement une clé publique dans l’adresse, donc
+    quiconque dispose d’un ensemble d’adresses Taproot peut les utiliser pour créer une clé publique agrégée. Cependant, certains utilisateurs
+    peuvent créer des adresses Taproot à l’aide de clés publiques pour lesquelles personne ne possède (ou ne peut plausiblement générer) la clé
+    privée correspondante. Pour cette raison, toute personne créant des clés publiques agrégées ne devrait probablement pas supposer que les
+    adresses Taproot sont elles-mêmes des clés publiques et devrait collecter des clés publiques séparées. De plus, il est probablement
+    préférable de ne pas réutiliser la même clé publique à plus d’un endroit dans Bitcoin. Nous omettons les étapes supplémentaires de collecte
+    des clés publiques dans les exemples de ce bulletin afin de simplifier les descriptions de COSHV. Veuillez envisager de consulter un expert
+    Bitcoin avant de mettre en œuvre les protocoles que vous lisez dans les pages de ce bulletin ou n’importe où ailleurs sur Internet.
 
 {% include linkers/issues.md issues="3098,2647,2650,952,965" %}
 [channel factories]: https://www.tik.ee.ethz.ch/file/a20a865ce40d40c8f942cf206a7cba96/Scalable_Funding_Of_Blockchain_Micropayment_Networks.pdf
@@ -298,15 +304,16 @@ Bitcoin avant de mettre en œuvre les protocoles que vous lisez dans les pages d
 [elementsproject.org]: https://elementsproject.org/
 [blockstream liquid]: https://blockstream.com/liquid/
 [catenates]: https://en.wiktionary.org/wiki/catenate
-[uncompressed public keys]: https://btcinformation.org/en/developer-guide#public-key-formats
+[clés publiques non compressées]: https://btcinformation.org/en/developer-guide#public-key-formats
 [ivgi tweet]: https://twitter.com/shesek/status/1131733590235131905
 [updated qr paragraph]: /en/bech32-sending-support/#qrcode-edit
 [optech twitter]: https://twitter.com/bitcoinoptech
 [optech contributors]: /en/about/#contributors
-[special section about the proposal]: #proposed-transaction-output-commitments
+[section spéciale de ce bulletin à propos de la proposition]: #engagements-proposés-de-sorties-de-transaction
 [bech32 series]: /en/bech32-sending-support/
 [le bulletin #32]: /fr/newsletters/2019/02/05/#miniscript
 [le bulletin #18]: /fr/newsletters/2018/10/23/#deux-articles-publies-sur-l-ecdsa-multipartite-rapide
 [le bulletin #47]: /fr/newsletters/2019/05/21/#modes-de-sighash-anyprevout-proposes
 [miniscript]: /en/topics/miniscript/
 [musig]: https://eprint.iacr.org/2018/068
+[newsletter #47]: /fr/newsletters/2019/05/21/#modes-de-sighash-anyprevout-proposes

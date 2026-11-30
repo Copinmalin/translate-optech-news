@@ -17,7 +17,7 @@ notables dans les projets d'infrastructure populaires.
 
 *Aucune cette semaine.*
 
-## Dashboard items
+## Éléments du tableau de bord
 
 - **Frais plus élevés :** au moment de la rédaction, les estimations de frais pour une confirmation dans les 2 prochains blocs sont dix fois
   plus élevées que les estimations pour une confirmation dans les 30 blocs (six heures) et cent fois plus élevées que les estimations pour
@@ -69,7 +69,7 @@ font pas partie des propositions :
   particulière. Si les propositions Taproot et Tapscript deviennent partie intégrante de Bitcoin, nous pensons que les développeurs
   continueront à chercher des moyens d'apporter l'agrégation de signatures inter-entrées à Bitcoin dans de futurs soft forks, mais ils
   devront trouver des moyens de résoudre les [complications][sigagg complications] découvertes au cours de leurs recherches sur les
-  techniques avancées décrites par bip-taproot. (Voir le [Bulletin #3][] pour une discussion connexe dans le contexte de [bip-schnorr][].)
+  techniques avancées décrites par bip-taproot. (Voir le [Bulletin #3][le bulletin #3] pour une discussion connexe dans le contexte de [bip-schnorr][].)
 
 - **Pas de nouveaux types de sighash :** bien que certains types de sighash existants soient légèrement ajustés, les propositions n'offrent
   rien de similaire à [BIP118][] SIGHASH_NOINPUT. Cependant, bip-tapscript fournit un mécanisme de compatibilité ascendante (clés publiques
@@ -94,10 +94,12 @@ Les portefeuilles single-sig P2WPKH génèrent aujourd'hui une clé privée, en 
 pour créer le programme witness d'une adresse bech32. (P2PKH est fonctionnellement identique mais utilise un script différent et un encodage
 d'adresse différent.)
 
-| Object | Operation | Example result | |-|-|-| | Clé privée | lire 32 octets depuis un [CSPRNG][], ou en utilisant la dérivation HD
-[BIP32][] | `0x807d[...]0101` | | Clé publique | point(0x807d[...]0101), ou en utilisant la dérivation publique HD [BIP32][] |
-`0x02e5[...]3c23` | | Hachage | ripemd(sha256(0x0202e5[...]3c23)) | `0x006e[...]05d6` | | Adresse | bech32.encode('bc', 0, 0x006e[...]05d6)
-| `bc1qd6[...]24zh` |
+| Objet | Opération | Exemple de résultat |
+|-|-|-|
+| Clé privée | lire 32 octets depuis un [CSPRNG][], ou en utilisant la dérivation HD [BIP32][] | `0x807d[...]0101` |
+| Clé publique | point(0x807d[...]0101), ou en utilisant la dérivation publique HD [BIP32][] | `0x02e5[...]3c23` |
+| Hachage | ripemd(sha256(0x0202e5[...]3c23)) | `0x006e[...]05d6` |
+| Adresse | bech32.encode('bc', 0, 0x006e[...]05d6) | `bc1qd6[...]24zh` |
 
 Avec Taproot, l'étape de hachage sera ignorée et l'adresse bech32 contiendra donc directement la pubkey, avec un petit changement.
 Actuellement, les pubkeys de style Bitcoin de 33 octets sont encodées pour commencer soit par 0x02, soit par 0x03 afin de permettre aux
@@ -106,15 +108,20 @@ réduite de deux de sorte que 0x02 devienne 0x00 et 0x03 devienne 0x01. La signi
 faible pour les valeurs libère les bits restants pour de futurs soft forks. De plus, la version witness passe de `0`, utilisée pour
 P2WPKH/P2WSH, à `1`.
 
-| Object | Operation | Example result | |-|-|-| | Clé privée | (Même chose que ci-dessus) | `0x807d[...]0101` | | Clé publique | (Même chose
-que ci-dessus) | `0x02e5[...]3c23` | | Modifier le préfixe de clé | (key[0] - 2),key[1:33]) | `0x00e5[...]3c23` | | Adresse |
-bech32.encode('bc', 1, 0x00e5[...]3c23) | `bc1pqr[...]xg73` |
+| Objet | Opération | Exemple de résultat |
+|-|-|-|
+| Clé privée | (Même chose que ci-dessus) | `0x807d[...]0101` |
+| Clé publique | (Même chose que ci-dessus) | `0x02e5[...]3c23` |
+| Modifier le préfixe de clé | (key[0] - 2),key[1:33]) | `0x00e5[...]3c23` |
+| Adresse | bech32.encode('bc', 1, 0x00e5[...]3c23) | `bc1pqr[...]xg73` |
 
 Voici un exemple d'adresses existantes comparé à un exemple d'adresse taproot.
 
-| P2PKH | `1B6FkNg199ZbPJWG5zjEiDekrCc2P7MVyC` | | P2SH | `3QsFXpFJf2ZY6GLWVoNFFd2xSDwdS713qX` | | P2WPKH |
-`bc1qd6h6vp99qwstk3z668md42q0zc44vpwkk824zh` | | P2WSH | `bc1q0jnggjwnn22a4ywxc2pcw86c0d6tghqkgk3hlryrxl7nmxkylmnq6smlx3` | | Taproot |
-`bc1pqrj4788jx79yn3x3wpgks3h6ex3rqgs5tk5qyjreu24vjdgu3q7zxkxxg73` |
+| P2PKH | `1B6FkNg199ZbPJWG5zjEiDekrCc2P7MVyC` |
+| P2SH | `3QsFXpFJf2ZY6GLWVoNFFd2xSDwdS713qX` |
+| P2WPKH | `bc1qd6h6vp99qwstk3z668md42q0zc44vpwkk824zh` |
+| P2WSH | `bc1q0jnggjwnn22a4ywxc2pcw86c0d6tghqkgk3hlryrxl7nmxkylmnq6smlx3` |
+| Taproot | `bc1pqrj4788jx79yn3x3wpgks3h6ex3rqgs5tk5qyjreu24vjdgu3q7zxkxxg73` |
 
 Dépenser depuis P2PKH ou P2WPKH exige que le dépensier inclue sa clé publique dans son entrée. Pour Taproot, la clé publique a été fournie
 dans l'UTXO dépensé, donc plusieurs vbytes sont économisés en ne l'incluant pas à nouveau. La dépense doit également inclure une signature ;
@@ -134,7 +141,8 @@ Outre le passage d'ECDSA à Schnorr pour l'algorithme de signature, il existe qu
 œuvre) dans le condensat de transaction---le hachage auquel une signature s'engage afin de prouver que la transaction constitue une dépense
 autorisée d'un UTXO.
 
-{:#tagged-hashes} Le plus notable est que le hachage utilisé passe du double-SHA256 (SHA256d) du protocole historique à une unique opération
+{:#tagged-hashes}
+Le plus notable est que le hachage utilisé passe du double-SHA256 (SHA256d) du protocole historique à une unique opération
 SHA256. Le hachage supplémentaire précédemment utilisé n'est pas censé avoir fourni une sécurité significative. De plus, les données hachées
 sont préfixées par une valeur spécifique à cet usage de la fonction de hachage ; cela aide à prévenir des problèmes comme [CVE-2012-2459][]
 où un hachage d'un contexte peut être utilisé dans un autre contexte. L'étiquette de préfixe est `SHA256(tag) || SHA256(tag)` où le tag est,
@@ -144,7 +152,8 @@ pré-initialisée avec l'étiquette de préfixe afin de ne pas avoir à répéte
 implémentations qui ne requièrent pas des performances maximales (comme les portefeuilles ordinaires) peuvent simplement implémenter
 l'algorithme tel que décrit en utilisant leur fonction SHA256 par défaut.
 
-{:#digest-changes} Il existe également quelques changements concernant les données incluses dans le hachage et leur sérialisation. Cela
+{:#digest-changes}
+Il existe également quelques changements concernant les données incluses dans le hachage et leur sérialisation. Cela
 comprend des améliorations qui peuvent aider les portefeuilles sans accès à des entrées UTXO vérifiées (par ex. les portefeuilles matériels
 et les [HSMs][]) à être plus efficaces, car ils n'ont pas besoin de récupérer autant de données afin de s'assurer qu'ils signent pour les
 bons UTXO et les bons montants.
@@ -227,7 +236,8 @@ clé privée à partir de laquelle une pubkey est dérivée, cette valeur étant
 la clé interne afin de dériver la *clé de sortie taproot---*la clé qui est utilisée dans toutes les adresses bech32 et les scriptPubKeys qui
 paient ces trois conditions.
 
-![Construction du tweak taproot et de la clé de sortie](/img/posts/2019-05-taproot-tweak.png) {:.center}
+![Construction du tweak taproot et de la clé de sortie](/img/posts/2019-05-taproot-tweak.png)
+{:.center}
 
 Quand vient le moment de dépenser cet argent, soit Alice soit Bob peut fournir le script qu'il souhaite utiliser, les données nécessaires à
 celui-ci (une signature et, dans le cas d'Alice, une préimage de hachage), la clé interne Taproot, et le hachage du script qu'il n'a pas
@@ -256,9 +266,14 @@ précédentes. Tant que les données qu'ils fournissent dans l'un ou l'autre cas
 
       3. AB sig 1+64 = 65/4 => 16.25 -->{% endcomment %}
 
-| | scriptPubKey vbytes | witness vbytes | Total vbytes | |-|-|-|-| | P2WSH (1) Alice dépense | 34 | 55.25 | 89.25 | | P2WSH (2) Bob dépense
-| 34 | 47.25 | 81.25 | | P2WSH (3) Dépense mutuelle | N/A | N/A | N/A | | Taproot (1) Alice dépense | 35 | 58.50 | 93.50 | | Taproot (2) Bob
-dépense | 35 | 43.50 | 78.50 | | Taproot (3) Dépense mutuelle | 35 | 16.25 | 51.25 |
+| | scriptPubKey vbytes | witness vbytes | Total vbytes |
+|-|-|-|-|
+| P2WSH (1) Alice dépense | 34 | 55.25 | 89.25 |
+| P2WSH (2) Bob dépense | 34 | 47.25 | 81.25 |
+| P2WSH (3) Dépense mutuelle | N/A | N/A | N/A |
+| Taproot (1) Alice dépense | 35 | 58.50 | 93.50 |
+| Taproot (2) Bob dépense | 35 | 43.50 | 78.50 |
+| Taproot (3) Dépense mutuelle | 35 | 16.25 | 51.25 |
 
 Parce que nous avons choisi d'utiliser un petit arbre et un script d'exemple simple, le coût d'utilisation de la dépense par chemin de
 script Taproot est similaire au coût des données qui peuvent être omises de la branche non dépensée, conduisant à des coûts légèrement plus
@@ -345,7 +360,7 @@ appliquer cette proposition.
 Optech ne sait pas quand---ou si---l'un de ces objectifs sera atteint, mais nous ferons de notre mieux pour vous tenir informés de toute
 progression dans les futures éditions de ce bulletin.
 
-## Bech32 sending support
+## Prise en charge de l'envoi vers Bech32
 
 *Semaine 9 sur 24. Jusqu'au deuxième anniversaire du verrouillage du soft fork segwit le 24 août 2019, le Bulletin Optech contiendra cette
 section hebdomadaire qui fournit des informations pour aider les développeurs et les organisations à mettre en œuvre la prise en charge de
@@ -387,9 +402,10 @@ Toute erreur restante est la faute de l'auteur du bulletin.
 
 ## Notes de bas de page
 
-[^vbytes-decimal]: Techniquement, les vbytes sont une unité entière afin de les rendre rétrocompatibles avec l'unité des octets dans la
-pondération des blocs Bitcoin historiques. Nous les utilisons dans ce document comme une unité à virgule flottante pour une précision
-supplémentaire.
+[^vbytes-decimal]:
+    Techniquement, les vbytes sont une unité entière afin de les rendre rétrocompatibles avec l'unité des octets dans la
+    pondération des blocs Bitcoin historiques. Nous les utilisons dans ce document comme une unité à virgule flottante pour une précision
+    supplémentaire.
 
 {% include linkers/issues.md issues="15730,15930,2524,15939" %}
 [anyprevout post]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-May/016929.html
@@ -403,7 +419,7 @@ supplémentaire.
 [musig]: https://blockstream.com/2018/01/23/en-musig-key-aggregation-schnorr-signatures/
 [scriptless scripts]: http://diyhpl.us/wiki/transcripts/layer2-summit/2018/scriptless-scripts/
 [discreet log contracts]: https://adiabat.github.io/dlc.pdf
-[example implementation]: https://github.com/sipa/bitcoin/commits/taproot
+[implémentation d'exemple]: https://github.com/sipa/bitcoin/commits/taproot
 [bech32 series]: /en/bech32-sending-support/
-[le bulletin #3]: /fr/newsletters/2018/07/10/#reprise-de-la-production-de-blocs
+[le bulletin #3]: /fr/newsletters/2018/07/10/#nouvelle-en-vedette--proposition-de-bip-pour-les-signatures-schnorr
 [cve-2012-2459]: https://bitcointalk.org/?topic=102395

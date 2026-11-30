@@ -45,7 +45,7 @@ les projets populaires d'infrastructure Bitcoin.
   [bip-taproot][bip-taproot], qui utilise le même préfixe dans un contexte différent). De plus, le script en cours d'évaluation devra
   contenir au moins une signature qui n'utilise pas anyprevoutanyscript ni l'autre nouveau mode de sighash décrit plus loin. Cette signature
   non-anyprevout est appelée la *signature chaperon* parce que, sous des hypothèses raisonnables, elle empêche qu'une signature anyprevout
-  soit utilisée à mauvais escient. (Voir le [Bulletin #34][] pour les détails concernant le problème de rejeu.) Avec le préfixe correct et
+  soit utilisée à mauvais escient. (Voir le [Bulletin #34][le bulletin #34] pour les détails concernant le problème de rejeu.) Avec le préfixe correct et
   une signature chaperon, anyprevoutanyscript permet à la signature de ne pas s'engager sur l'identifiant de la sortie dépensée
   (l'outpoint), le scriptPubKey de cette sortie précédente, et le hachage de la feuille taproot exécutée (tapleaf). Le condensé de
   transaction sur lequel la signature s'engage inclut toujours certains détails sur le prevout, tels que sa valeur en bitcoins.
@@ -80,7 +80,7 @@ les projets populaires d'infrastructure Bitcoin.
     n'y a pas d'affirmations exagérées dans cette discussion, mais une simple description de la manière dont on peut s'attendre à ce que LN
     s'améliore d'une façon qui facilite son adoption par les utilisateurs et les entreprises.
 
-## Prise en charge de l'envoi Bech32
+## Prise en charge de l'envoi vers Bech32
 
 *Semaine 10 sur 24 d'une [série][bech32 series] sur la manière de permettre aux personnes que vous payez d'accéder à tous les avantages de
 segwit.*
@@ -111,7 +111,7 @@ wiki page for changes -->{% endcomment %}
   supprime également la dépendance de cette RPC à l'index des transactions (txindex).
 
 - [Bitcoin Core #14047][] et [Bitcoin Core #15512][] ajoutent les fonctions requises pour le [protocole de transport v2 chiffré][] décrit
-  dans le [Bulletin #39][]. Ce n'est qu'un petit sous-ensemble de l'ensemble des modifications requises ; voir la [PR #14032][Bitcoin Core
+  dans le [Bulletin #39][le bulletin #39]. Ce n'est qu'un petit sous-ensemble de l'ensemble des modifications requises ; voir la [PR #14032][Bitcoin Core
   #14032] principale pour plus de détails.
 
 - [C-Lightning #2631][] étend l'utilitaire pylightning avec trois nouvelles méthodes : `autoclean` configure la suppression automatique des
@@ -124,7 +124,7 @@ wiki page for changes -->{% endcomment %}
 
 {% include linkers/issues.md issues="15006,15870,14802,14047,2631,2627,15512,14032" %}
 [mcf transcripts]: https://diyhpl.us/wiki/transcripts/magicalcryptoconference/2019/
-[v2 transport protocol]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-March/016806.html
+[protocole de transport v2 chiffré]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-March/016806.html
 [anyprevout list]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/lightning-dev/2019-May/001992.html
 [mcf vids]: https://www.youtube.com/playlist?list=PLWqtMh0tDnEGBHDS8CalOpkVZhlIgRlAC
 [mcf andytoshi]: https://diyhpl.us/wiki/transcripts/magicalcryptoconference/2019/crypto-in-cryptocurrency/
