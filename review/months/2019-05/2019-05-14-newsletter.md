@@ -246,25 +246,37 @@ afin de fournir une signature en combinaison avec le même modèle de dépense �
 précédentes. Tant que les données qu'ils fournissent dans l'un ou l'autre cas sont correctes, la dépense sera acceptée.
 
 {% comment %}<!--
-    P2WSH scriptPubKey: 34 witnessScript: OP_IF OP_HASH256 <hash> OP_EQUALVERIFY <A pubkey> OP_ELSE <time> OP_CLTV OP_DROP <B pubkey>
-    OP_ENDIF OP_CHECKSIG 8 non-push, 4 push, 2x33 (pubkeys), 1x32 (hash), 1x4 (delta) = 114
+    P2WSH
+      scriptPubKey: 34
+      witnessScript: OP_IF OP_HASH256 <hash> OP_EQUALVERIFY <A pubkey>
+                     OP_ELSE <time> OP_CLTV OP_DROP <B pubkey> OP_ENDIF OP_CHECKSIG
+                     8 non-push, 4 push, 2x33 (pubkeys), 1x32 (hash), 1x4 (delta) = 114
 
-      1. witnessScript, OP_1, preimage, Alice sig 1+114 1 1+32 1+72 = 221/4 => 55.25
+      1. witnessScript, OP_1, preimage, Alice sig
+          1+114           1      1+32       1+72    = 221/4 => 55.25
 
-      2. witnessScript, OP_0, Bob sig 1+114 1 1+72 = 189/4 => 47.25
+      2. witnessScript, OP_0, Bob sig
+          1+114           1     1+72    = 189/4  => 47.25
 
       3. N/A (use one of the above)
 
-    Taproot scriptPubKey: 35
-      1. OP_HASH256 <hash> OP_EQUALVERIFY <Alice pubkey> OP_CHECKSIG 1 1+32 1 1+33 1 = 69
+    Taproot
+      scriptPubKey: 35
+      1. OP_HASH256 <hash> OP_EQUALVERIFY <Alice pubkey> OP_CHECKSIG
+            1        1+32        1             1+33          1        = 69
 
-         script, preimage, A sig; internal key; leaf hash 1+69 1+32 1+64 1+33 32 = 234/4 => 58.5
+         script, preimage, A sig; internal key; leaf hash
+          1+69      1+32    1+64     1+33           32       = 234/4 => 58.5
 
-      2. <time> OP_CHECKLOCKTIMEVERIFY OP_DROP <Bob pubkey> OP_CHECKSIG 1+4 1 1 1+33 1 = 41
+      2. <time>     OP_CHECKLOCKTIMEVERIFY OP_DROP <Bob pubkey> OP_CHECKSIG
+              1+4             1                 1        1+33         1 = 41
 
-         script, B sig; internal key; leaf hash 1+41 1+64 1+33 1+32 = 174/4 => 43.5
+         script, B sig; internal key; leaf hash
+           1+41   1+64      1+33         1+32       = 174/4 => 43.5
 
-      3. AB sig 1+64 = 65/4 => 16.25 -->{% endcomment %}
+      3. AB sig
+           1+64 = 65/4 => 16.25
+-->{% endcomment %}
 
 | | scriptPubKey vbytes | witness vbytes | Total vbytes |
 |-|-|-|-|
