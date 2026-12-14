@@ -123,7 +123,7 @@ segwit.*
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/14-security.md %}
+{% include specials/bech32/fr/14-security.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -184,7 +184,7 @@ wiki page for changes -->{% endcomment %}
   tierces, telles que des références d'identité décentralisée horodatées.
 
 {% include linkers/issues.md issues="15024,2696,1009,15834,3133,3140,3134,2700,2699,555,2672,14897,15776" %}
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [bech32 pos ref]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2017-May/014396.html
 [news43 merges]: /fr/newsletters/2019/04/23/#changements-notables-dans-le-code-et-la-documentation
 [cl rc]: https://github.com/ElementsProject/lightning/tags

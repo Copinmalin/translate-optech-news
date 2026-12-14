@@ -60,7 +60,7 @@ de segwit.*
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/15-data-entry.md %}
+{% include specials/bech32/fr/15-data-entry.md %}
 
 ## Questions et réponses sélectionnées de Bitcoin Stack Exchange
 
@@ -127,7 +127,7 @@ endcomment %}
   définitivement impossibles à dépenser.
 
 {% include linkers/issues.md issues="13756,15651,16171,7386,16026" %}
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [bip125 recv wallet policy]: https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki#receiving-wallet-policy
 [dust attacks]: {{bse}}81509
 [cl rc]: https://github.com/ElementsProject/lightning/tags

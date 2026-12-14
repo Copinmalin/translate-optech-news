@@ -15,7 +15,6 @@ Bitcoin.
 
 {% comment %}<!-- include references.md below the fold but above any Jekyll/Liquid variables-->{% endcomment %}
 {% include references.md %}
-{% include specials/2019-exec-briefing/lightning.md %}
 
 ## Mesures à prendre
 
@@ -83,7 +82,39 @@ mise à niveau, bien que nous nous attendions à ce que les nœuds incluent éga
 qui n'ont pas encore été mis à niveau.
 
 - **Présentation : Opérer sur Lightning :** Sergej Kotliar, PDG de Bitrefill, a donné une présentation à propos de LN lors du briefing
-  exécutif d'Optech le mois dernier. La [vidéo][kotliar ln] est maintenant disponible. {{operating-on-lightning}}
+  exécutif d'Optech le mois dernier. La [vidéo][kotliar ln] est maintenant disponible. Kotliar commence par expliquer que les frais de
+  transaction élevés des années précédentes ont fortement pesé sur l’activité de Bitrefill. L’entreprise a donc consacré beaucoup
+  d’efforts à réduire ces frais au minimum. Accepter les paiements sur le réseau Lightning (LN) allait dans ce sens. Selon Kotliar,
+  Bitrefill aurait été le premier service à vendre de véritables produits contre des paiements LN sur le réseau principal.
+  Ces paiements représentent aujourd’hui environ 5 % des ventes de Bitrefill, une proportion comparable à celle des paiements
+  en Ethereum.
+
+  À ses yeux, il est important que les entreprises commencent dès maintenant à travailler sur LN. « Dans le monde de Bitcoin,
+  nous avons pris l’habitude d’attendre […] mais quand on fait attendre un client sans pouvoir lui dire combien de temps,
+  on risque de le voir partir. » Par exemple, le temps qu’une plateforme d’échange crédite un dépôt, le client peut avoir
+  renoncé à l’opération qui aurait rapporté une commission à la plateforme. Bitrefill a aussi constaté que le système de
+  facturation de LN évite de nombreux problèmes rencontrés avec les paiements en bitcoins sur la chaîne, tels que les
+  versements trop élevés ou insuffisants, les transactions bloquées et les erreurs de copier-coller. Recevoir des paiements
+  via LN dispense également de consolider les UTXO et limite les transferts de fonds entre portefeuilles chauds et froids.
+  Résoudre tous ces problèmes pourrait réduire considérablement les coûts d’assistance à la clientèle et d’exploitation
+  de l’infrastructure technique.
+
+  Dans un passage particulièrement intéressant de sa présentation, Kotliar montre que les transferts de fonds entre
+  plateformes d’échange, voire entre utilisateurs d’une même plateforme, pourraient représenter jusqu’à 70 % des paiements
+  actuellement effectués sur la chaîne. Si tous ces transferts se faisaient hors chaîne via LN, les plateformes et leurs
+  utilisateurs pourraient réaliser des économies considérables et tous les utilisateurs de Bitcoin bénéficieraient de
+  l’espace ainsi libéré dans les blocs.
+
+  Pour conclure, Kotliar aborde brièvement plusieurs sujets. Il décrit les logiciels et services que les utilisateurs de LN
+  emploient aujourd’hui d’après les observations de Bitrefill, puis ceux qu’il s’attend à les voir adopter prochainement.
+  Il présente ensuite deux services de Bitrefill destinés aux utilisateurs de LN, entreprises comprises, [Thor][] et
+  [Thor Turbo][]. Enfin, il évoque plusieurs améliorations prévues pour LN, dont les adresses réutilisables (voir le
+  [bulletin n° 30][newsletter #30 spon]), l’ajout et le retrait de fonds dans un canal par *splicing* (voir le
+  [n° 22][newsletter #22 splice]) et les canaux de plus grande capacité (également dans le [n° 22][newsletter #22 wumbo]).
+
+  Dans l’ensemble, Kotliar avance des arguments convaincants. Compte tenu de la rapidité des paiements LN, de leurs frais
+  réduits et des améliorations apportées à la facturation, les entreprises qui souhaitent rester compétitives auprès
+  des utilisateurs de Bitcoin dans un avenir proche devraient commencer dès aujourd’hui à intégrer LN.
 
 - **Proposition COSHV remplacée :** l'auteur de la proposition COSHV que nous avons décrite [la semaine dernière][news48 coshv] l'a
   remplacée par une [proposition similaire][alt-coshv] sous un nom différent. La nouvelle proposition vérifie plus que simplement le hachage
@@ -116,7 +147,7 @@ segwit.*
 {% comment %}<!-- weekly reminder for harding: check Bech32 Adoption
 wiki page for changes -->{% endcomment %}
 
-{% include specials/bech32/12-midway.md %}
+{% include specials/bech32/fr/12-midway.md %}
 
 ## Changements notables dans le code et la documentation
 
@@ -137,7 +168,7 @@ wiki page for changes -->{% endcomment %}
   démon a été redémarré.
 
 {% include linkers/issues.md issues="15741,2985,2761" %}
-[bech32 series]: /en/bech32-sending-support/
+[bech32 series]: /fr/bech32-sending-support/
 [news48 coshv]: /en/newsletters/2019/05/29/#proposed-transaction-output-commitments
 [alt-coshv]: https://gnusha.org/url/https://lists.linuxfoundation.org/pipermail/bitcoin-dev/2019-June/016997.html
 [kotliar ln]: https://www.youtube.com/watch?v=1UDD9PMFTds
@@ -145,3 +176,9 @@ wiki page for changes -->{% endcomment %}
 [core prs]: https://github.com/bitcoin/bitcoin/pulls
 [le bulletin #26]: /fr/newsletters/2018/12/18/#bibliotheque-minisketch-publiee
 [erlay]: https://arxiv.org/pdf/1905.10518.pdf
+
+[thor]: https://www.bitrefill.com/thor-lightning-network-channels/?hl=en
+[thor turbo]: https://www.bitrefill.com/thor-turbo-channels/?hl=en
+[newsletter #30 spon]: /fr/newsletters/2019/01/22/#pr-ouverte-pour-les-paiements-ln-spontanes
+[newsletter #22 splice]: /fr/newsletters/2018/11/20/#splicing
+[newsletter #22 wumbo]: /fr/newsletters/2018/11/20/#wumbo
