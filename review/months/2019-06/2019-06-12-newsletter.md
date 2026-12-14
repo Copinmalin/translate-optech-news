@@ -29,7 +29,7 @@ changements notables apportés aux projets populaires d'infrastructure Bitcoin.
     élaboré plusieurs suggestions pour rationaliser les revues.
 
     Les participants ont discuté de la modification de l'[architecture du portefeuille][xs wallet arch] afin d'utiliser des [descripteurs de
-    scripts de sortie][output script descriptors][] pour générer des adresses, suivre quand elles ont été payées, et trouver ou dériver les
+    scripts de sortie][output script descriptors] pour générer des adresses, suivre quand elles ont été payées, et trouver ou dériver les
     clés privées particulières nécessaires pour dépenser.
 
   - 6 juin : la discussion sur le [soft fork de nettoyage du consensus][xs cleanup sf] a inclus son interaction avec [bip-taproot][], la
@@ -41,8 +41,8 @@ changements notables apportés aux projets populaires d'infrastructure Bitcoin.
     participants à la réunion ont répondu à cela en accordant le statut de mainteneur à Ford afin qu'il puisse être encore plus efficace.
 
     {:#potential-script-changes} Des [changements potentiels au Script][xs script change] ont été discutés. La discussion sur les sighashes
-    [BIP118][] et [bip-anyprevout][] a tourné autour du marquage des sorties (voir [Bulletin #34][]) et des signatures chaperon
-    ([#47][Bulletin #47]). L'opcode renommé [bip-coshv][] a été examiné (voir [#48][Bulletin #48]) et `OP_CHECKSIGFROMSTACK` a été envisagé
+    [BIP118][] et [bip-anyprevout][] a tourné autour du marquage des sorties (voir [Bulletin #34][le bulletin #34]) et des signatures chaperon
+    ([#47][le bulletin #47]). L'opcode renommé [bip-coshv][] a été examiné (voir [#48][le bulletin #48]) et `OP_CHECKSIGFROMSTACK` a été envisagé
     comme alternative générique.
 
     {:#taproot-accumulator-quantum} Un sujet sur [Taproot][xs taproot] a inclus une discussion sur l'utilisation d'un arbre de Merkle au
@@ -75,7 +75,7 @@ changements notables apportés aux projets populaires d'infrastructure Bitcoin.
   peu coûteuse contre certaines utilisations de RBF, comme dans les protocoles sensibles au temps tels que LN.
 
   Plusieurs développeurs ont déjà tenté de résoudre ce dilemme, avec une proposition de Matt Corallo en fin d'année dernière contenant une
-  solution possible utilisant l'augmentation de frais par CPFP ([CPFP carve out][], voir [Bulletin #24][]) et suggérant une solution de
+  solution possible utilisant l'augmentation de frais par CPFP ([CPFP carve out][], voir [Bulletin #24][le bulletin #24]) et suggérant une solution de
   contournement alternative qui ajuste RBF. Rusty Russell a auparavant [discuté][russell-corallo rbf] de ce changement RBF avec Corallo, l'a
   davantage affiné, et l'a maintenant [proposé][rbf rule 6] sur la liste de diffusion Bitcoin-Dev comme ajout d'une seule règle à l'ensemble
   de règles BIP125. La nouvelle règle permet à toute transaction remplaçable selon BIP125 présente dans le mempool de voir ses frais
@@ -225,7 +225,7 @@ wiki page for changes -->{% endcomment %}
 [utreexo]: https://eprint.iacr.org/2019/611
 [le bulletin #34]: /fr/newsletters/2019/02/19/#discussion-sur-le-marquage-des-sorties-pour-activer-des-fonctionnalites-restreintes-lors-de-la-depense
 [le bulletin #47]: /fr/newsletters/2019/05/21/#modes-de-sighash-anyprevout-proposes
-[le bulletin #48]: /en/newsletters/2019/05/29/#proposed-new-opcode-for-transaction-output-commitments
+[le bulletin #48]: /fr/newsletters/2019/05/29/#proposition-d-un-nouvel-opcode-pour-les-engagements-de-sorties-de-transaction
 [le bulletin #24]: /fr/newsletters/2018/12/04/#exception-cpfp
 [output script descriptors]: https://github.com/bitcoin/bitcoin/blob/master/doc/descriptors.md
 [hwi]: https://github.com/bitcoin-core/HWI

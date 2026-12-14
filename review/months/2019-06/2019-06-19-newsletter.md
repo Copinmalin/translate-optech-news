@@ -27,7 +27,7 @@ Bitcoin.
 - **Utilisation d'ECDH pour des paiements LN non coordonnés :** Stephan Snigirev a envoyé deux idées à la liste de diffusion de
   développement LN dans une seule [publication][snigirev post]. La première idée consiste à réutiliser une partie existante du protocole
   pour permettre des *paiements spontanés,* un paiement qu'Alice envoie à Bob sans avoir besoin de lui demander une facture. Comme décrit
-  dans le [Bulletin #30][], ceux-ci sont actuellement proposés pour LND en faisant sélectionner par Alice une préimage, en la chiffrant avec
+  dans le [Bulletin #30][le bulletin #30], ceux-ci sont actuellement proposés pour LND en faisant sélectionner par Alice une préimage, en la chiffrant avec
   la clé de Bob, et en la plaçant dans une partie autrement inutilisée d'un paquet de routage LN lorsque Alice paie le hachage de la
   préimage. Lorsque Bob reçoit la préimage chiffrée, il la déchiffre et la révèle pour réclamer le paiement.
 
@@ -115,7 +115,7 @@ Les conférences suivantes peuvent présenter un intérêt particulier pour les 
   montré combien d'implémentations de ces schémas contenaient des bogues en raison d'hypothèses erronées lors de l'optimisation des
   algorithmes. (pas de transcription disponible).
 
-## Bech32 sending support
+## Prise en charge de l'envoi vers Bech32
 
 *Semaine 14 sur 24 d'une [série][bech32 series] sur la manière de permettre aux personnes que vous payez d'accéder à tous les avantages de
 segwit.*

@@ -52,7 +52,7 @@ sujets populaires de Stack Exchange, et les changements notables apportés aux p
   des pairs sur différents réseaux. Les participants à la réunion ont exprimé leur soutien à l'idée avant de passer du temps à débattre de
   certains détails d'implémentation. Sur la base de ces retours, nous nous attendons à voir davantage de développement de cette idée. <!-- skip-duplicate-words-test -->
 
-## Bech32 sending support
+## Prise en charge de l'envoi vers Bech32
 
 *Semaine 15 sur 24 d'une [série][bech32 series] sur la possibilité de permettre aux personnes que vous payez d'accéder à tous les avantages
 de segwit.*
@@ -78,7 +78,7 @@ endcomment %}
   la restauration à partir d'une sauvegarde ou de la génération d'adresses en dehors du portefeuille.
 
 - [Comment les nœuds bitcoin mettent-ils à jour l'ensemble UTXO lorsque leurs derniers blocs sont remplacés ?]({{bse}}87991) Pieter Wuille
-  décrit comment les "[fichiers undo][]" sont utilisés pour mettre à jour l'ensemble UTXO après une réorganisation de bloc.
+  décrit comment les "[fichiers undo][undo files]" sont utilisés pour mettre à jour l'ensemble UTXO après une réorganisation de bloc.
 
 - [Y a-t-il une raison pour laquelle Bitcoin Core n'implémente pas BIP39 ?]({{bse}}88237) Andrew Chow explique comment la structure actuelle
   du portefeuille de Bitcoin Core, ainsi que les préoccupations de sécurité concernant l'utilisation de PBKDF2 par [BIP39][], créent des
@@ -98,9 +98,8 @@ endcomment %}
   portefeuille, y compris un nouvel indicateur `avoid_reuse` qui (lorsqu'il est activé) empêchera le portefeuille de dépenser des bitcoins
   reçus sur une adresse que le portefeuille a déjà utilisée pour dépenser. Cela empêche les analystes de la chaîne de blocs de pouvoir
   associer plusieurs dépenses au même portefeuille via la réutilisation d'adresse de dépense---une attaque contre la confidentialité souvent
-  exploitée à l'aide d'[attaques dust][]. Ce nouvel indicateur est désactivé par défaut mais, lorsqu'il est activé, il peut être combiné
-  avec l'option de configuration `avoidpartialspends` décrite dans le [Bulletin
-  #6][] afin de s'assurer que tous les bitcoins reçus jusqu'à présent sur la même adresse
+  exploitée à l'aide d'[attaques dust][dust attacks]. Ce nouvel indicateur est désactivé par défaut mais, lorsqu'il est activé, il peut être combiné
+  avec l'option de configuration `avoidpartialspends` décrite dans le [Bulletin #6][le bulletin #6] afin de s'assurer que tous les bitcoins reçus jusqu'à présent sur la même adresse
   sont dépensés en même temps, garantissant qu'il n'en reste aucun dans un solde qui nécessite de passer une option spéciale pour être
   dépensé.
 

@@ -35,7 +35,7 @@ appris l'existence qu'à un maximum de huit pairs sélectionnés parmi ses pairs
 
 Dans la phase de réconciliation, un nœud demandera périodiquement à chacun de ses pairs sortants une *esquisse* d'identifiants courts de
 transaction (short txids) pour toutes les nouvelles transactions que ce pair annoncerait normalement au nœud. Les esquisses sont créées à
-l'aide de la bibliothèque [libminisketch][] décrite dans le [Bulletin #26][] qui implémente une technique de réconciliation d'ensembles très
+l'aide de la bibliothèque [libminisketch][] décrite dans le [Bulletin #26][le bulletin #26] qui implémente une technique de réconciliation d'ensembles très
 efficace en bande passante, fondée sur des codes correcteurs d'erreurs. À la réception d'une esquisse demandée, le nœud génère lui aussi une
 esquisse de toutes les nouvelles transactions qu'il annoncerait normalement à son pair. Le nœud combine son esquisse avec celle du pair pour
 produire une liste de toutes les différences entre les esquisses. Cette différence contient les short txids de toute transaction présente
