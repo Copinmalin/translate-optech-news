@@ -50,7 +50,7 @@ sujets populaires de Stack Exchange, et les changements notables apportés aux p
   [réunion IRC de cette semaine][core dev meeting] des développeurs de Bitcoin Core, Wuille et Matt Corallo ont demandé si 1 Mo de données
   supplémentaires était suffisamment faible pour être distribué avec Bitcoin Core afin d'améliorer sa capacité à garantir des connexions à
   des pairs sur différents réseaux. Les participants à la réunion ont exprimé leur soutien à l'idée avant de passer du temps à débattre de
-  certains détails d'implémentation. Sur la base de ces retours, nous nous attendons à voir davantage de développement de cette idée.
+  certains détails d'implémentation. Sur la base de ces retours, nous nous attendons à voir davantage de développement de cette idée. <!-- skip-duplicate-words-test -->
 
 ## Bech32 sending support
 

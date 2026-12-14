@@ -78,7 +78,7 @@ conditions pires que celles attendues en pratique. <!-- page 8: 1 millisecond, f
 objection n'est soulevée à propos de l'article, Naumenko a annoncé son intention d'écrire une BIP et de travailler à faire inclure Erlay
 dans une version ultérieure de Bitcoin Core. La méthode utilisée pour le relais des transactions fait partie du protocole réseau P2P (et non
 d'une règle de consensus), de sorte que le changement pourrait commencer à fonctionner dès que plusieurs utilisateurs auront effectué la
-mise à niveau, bien que nous nous attendions à ce que les nœuds incluent également un mode rétrocompatible pour prendre en charge les pairs
+mise à niveau, bien que nous nous attendions à ce que les nœuds incluent également un mode rétrocompatible pour prendre en charge les pairs <!-- skip-duplicate-words-test -->
 qui n'ont pas encore été mis à niveau.
 
 - **Présentation : Opérer sur Lightning :** Sergej Kotliar, PDG de Bitrefill, a donné une présentation à propos de LN lors du briefing
