@@ -26,6 +26,17 @@ class CleanupCandidate:
     published_files: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class RetainedBranch:
+    branch: str
+    reason: str
+    warning: bool = False
+
+
+class MissingContent(RuntimeError):
+    """GitHub returned 404 for a file lookup."""
+
+
 def run_gh_api(endpoint: str, *, method: str = "GET", paginate: bool = False) -> object:
     command = ["gh", "api"]
     if method != "GET":
@@ -35,6 +46,9 @@ def run_gh_api(endpoint: str, *, method: str = "GET", paginate: bool = False) ->
     command.append(endpoint)
     result = subprocess.run(command, capture_output=True, text=True)
     if result.returncode != 0:
+        if (method == "GET" and "/contents/" in endpoint
+                and "(HTTP 404)" in result.stderr):
+            raise MissingContent(f"fichier inaccessible (HTTP 404) : {endpoint}")
         raise RuntimeError(f"Échec de gh api pour {endpoint}: {result.stderr.strip()}")
     if method == "DELETE":
         return None
@@ -89,9 +103,6 @@ def published_newsletter_files(upstream_repo: str, pull_number: int) -> tuple[st
         for item in flatten_pages(pages)
         if NEWSLETTER_FILE_RE.fullmatch(item["filename"])
     )
-    for path in paths:
-        encoded_path = quote(path, safe="/")
-        run_gh_api(f"repos/{upstream_repo}/contents/{encoded_path}?ref=master")
     return paths
 
 
@@ -106,9 +117,14 @@ def branch_is_safe_to_delete(
     encoded_branch = quote(branch, safe="")
     if branch_kind == "fork":
         ref = run_gh_api(f"repos/{target_repo}/git/refs/heads/{encoded_branch}")
-        return ref["object"]["sha"] == pull["head"]["sha"]
+        if ref["object"]["sha"] != pull["head"]["sha"]:
+            return False
 
     for published_path in published_files:
+        path = quote(published_path, safe="/")
+        published_file = run_gh_api(f"repos/{upstream_repo}/contents/{path}?ref=master")
+        if branch_kind == "fork":
+            continue
         filename = published_path.rsplit("/", 1)[-1]
         if match := MONTHLY_REVIEW_BRANCH_RE.fullmatch(branch):
             review_source = f"review/months/{match.group('month')}/{filename}"
@@ -117,9 +133,6 @@ def branch_is_safe_to_delete(
         review_path = quote(review_source, safe="/")
         review_file = run_gh_api(
             f"repos/{target_repo}/contents/{review_path}?ref={encoded_branch}"
-        )
-        published_file = run_gh_api(
-            f"repos/{upstream_repo}/contents/{quote(published_path, safe='/')}?ref=master"
         )
         if review_file["sha"] != published_file["sha"]:
             return False
@@ -131,9 +144,9 @@ def discover_candidates(
     branch_kind: str,
     upstream_repo: str,
     owner: str,
-) -> tuple[list[CleanupCandidate], list[str]]:
+) -> tuple[list[CleanupCandidate], list[RetainedBranch]]:
     candidates: list[CleanupCandidate] = []
-    retained: list[str] = []
+    retained: list[RetainedBranch] = []
 
     for branch in sorted(list_branches(target_repo)):
         weekly_pattern = FORK_BRANCH_RE if branch_kind == "fork" else REVIEW_BRANCH_RE
@@ -150,21 +163,29 @@ def discover_candidates(
             publication_branch = f"Newsletters-{key}-translate-in-French"
         pull = find_merged_upstream_pr(upstream_repo, owner, publication_branch)
         if pull is None:
-            retained.append(branch)
+            retained.append(RetainedBranch(branch, "aucune PR amont fusionnée"))
             continue
         files = published_newsletter_files(upstream_repo, pull["number"])
+        pr = f"PR #{pull['number']}"
         if not files:
-            retained.append(branch)
+            retained.append(RetainedBranch(branch, f"{pr} sans newsletter", True))
             continue
-        if not branch_is_safe_to_delete(
-            target_repo,
-            branch_kind,
-            branch,
-            upstream_repo,
-            pull,
-            files,
-        ):
-            retained.append(branch)
+        if monthly_match:
+            outside = [path for path in files if not path.rsplit("/", 1)[-1].startswith(key + "-")]
+            if outside:
+                reason = f"{pr} hors période {key} : {', '.join(outside)}"
+                retained.append(RetainedBranch(branch, reason, True))
+                continue
+        try:
+            safe = branch_is_safe_to_delete(
+                target_repo, branch_kind, branch, upstream_repo, pull, files
+            )
+        except MissingContent as error:
+            retained.append(RetainedBranch(branch, f"{pr} : {error}", True))
+            continue
+        if not safe:
+            reason = "commit différent" if branch_kind == "fork" else "contenu différent de master"
+            retained.append(RetainedBranch(branch, f"{pr} : {reason}", True))
             continue
         candidates.append(CleanupCandidate(branch, key, pull["number"], files))
 
@@ -195,8 +216,9 @@ def main() -> None:
         owner=args.owner,
     )
 
-    for branch in retained:
-        print(f"KEEP {args.target_repo}:{branch} (PR amont non fusionnée ou publication absente de master)")
+    for item in retained:
+        prefix = "::warning::" if item.warning else ""
+        print(f"{prefix}KEEP {args.target_repo}:{item.branch} ({item.reason})")
 
     action = "DELETE" if args.execute else "WOULD_DELETE"
     for candidate in candidates:
@@ -208,7 +230,10 @@ def main() -> None:
         if args.execute:
             delete_branch(args.target_repo, candidate.branch)
 
-    print(f"SUMMARY candidates={len(candidates)} retained={len(retained)} execute={args.execute}")
+    print(
+        f"SUMMARY candidates={len(candidates)} retained={len(retained)} execute={args.execute} "
+        f"deleted={len(candidates) if args.execute else 0} warnings={sum(r.warning for r in retained)}"
+    )
 
 
 if __name__ == "__main__":
