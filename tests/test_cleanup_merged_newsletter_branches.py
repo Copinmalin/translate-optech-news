@@ -1,8 +1,10 @@
+import subprocess
 import unittest
 from unittest.mock import patch
 
 from scripts.cleanup_merged_newsletter_branches import (
     CleanupCandidate,
+    MissingContent,
     branch_is_safe_to_delete,
     discover_candidates,
     flatten_pages,
@@ -57,7 +59,7 @@ class CleanupMergedNewsletterBranchesTests(unittest.TestCase):
                 )
             ],
         )
-        self.assertEqual(retained, ["Newsletter-422-translate-in-French"])
+        self.assertEqual([item.branch for item in retained], ["Newsletter-422-translate-in-French"])
 
     @patch("scripts.cleanup_merged_newsletter_branches.published_newsletter_files")
     @patch("scripts.cleanup_merged_newsletter_branches.branch_is_safe_to_delete", return_value=True)
@@ -128,7 +130,7 @@ class CleanupMergedNewsletterBranchesTests(unittest.TestCase):
         )
 
         self.assertEqual(candidates, [])
-        self.assertEqual(retained, ["review/newsletter-421-33917758394"])
+        self.assertEqual([item.branch for item in retained], ["review/newsletter-421-33917758394"])
 
     @patch("scripts.cleanup_merged_newsletter_branches.run_gh_api")
     def test_fork_branch_must_still_match_merged_pr_head(self, api):
@@ -182,7 +184,55 @@ class CleanupMergedNewsletterBranchesTests(unittest.TestCase):
                 ),
             )
         )
-        self.assertIn("review/months/2022-07/2022-07-06-newsletter.md", api.call_args_list[0].args[0])
+        self.assertIn("review/months/2022-07/2022-07-06-newsletter.md", " ".join(call.args[0] for call in api.call_args_list))
+
+
+    @patch("scripts.cleanup_merged_newsletter_branches.subprocess.run")
+    def test_only_content_get_404_is_recoverable(self, run):
+        for status, method, path in [
+            (404, "GET", "contents/file"), (404, "GET", "branches"),
+            (404, "DELETE", "git/refs/heads/test"), (401, "GET", "contents/file"),
+            (403, "GET", "contents/file"), (429, "GET", "contents/file"),
+            (503, "GET", "contents/file"),
+        ]:
+            with self.subTest(status=status, path=path):
+                run.return_value = subprocess.CompletedProcess([], 1, "", f"gh: error (HTTP {status})")
+                with self.assertRaises(RuntimeError) as error:
+                    run_gh_api("repos/a/b/" + path, method=method)
+                self.assertEqual(isinstance(error.exception, MissingContent),
+                                 status == 404 and path == "contents/file")
+
+    @patch("scripts.cleanup_merged_newsletter_branches.run_gh_api")
+    def test_may_2019_and_missing_files_do_not_block_later_reviews(self, api):
+        may = "review/month-2019-05-41519563482"
+        names = [may] + [f"review/newsletter-{n}-123" for n in range(430, 434)]
+        pr = [{"number": 2985, "merged_at": "2026-12-14"}]
+        files = [{"filename": "_posts/fr/newsletters/2019-05-07-newsletter.md"}]
+        march = {"filename": "_posts/fr/newsletters/2019-03-19-newsletter.md"}
+        blob = {"sha": "same"}
+        api.side_effect = [
+            [{"name": name} for name in names],
+            pr, files + [march],
+            pr, files, MissingContent("master"),
+            pr, files, blob, MissingContent("review"),
+            pr, files, blob, {"sha": "different"},
+            pr, files, blob, blob,
+        ]
+        candidates, retained = discover_candidates("a/b", "review", "c/d", "a")
+        self.assertEqual([item.branch for item in candidates], names[-1:])
+        self.assertEqual([item.branch for item in retained], names[:-1])
+        for item, reason in zip(retained, ["2019-03-19", "master", "review", "différent"]):
+            self.assertTrue(item.warning)
+            self.assertIn(reason, item.reason)
+
+    @patch("scripts.cleanup_merged_newsletter_branches.run_gh_api")
+    def test_fork_with_matching_head_requires_publication(self, api):
+        api.side_effect = [{"object": {"sha": "abc"}}, MissingContent("master")]
+        with self.assertRaises(MissingContent):
+            branch_is_safe_to_delete(
+                "a/b", "fork", "Newsletter-421-translate-in-French", "c/d",
+                {"head": {"sha": "abc"}}, ("_posts/fr/newsletters/2026-09-04-newsletter.md",),
+            )
 
 
 if __name__ == "__main__":
