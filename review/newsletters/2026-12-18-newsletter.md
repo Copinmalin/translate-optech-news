@@ -1,15 +1,16 @@
 ---
-title: 'Bulletin Hebdomadaire Bitcoin Optech #436'
+title: 'Bulletin Hebdomadaire Bitcoin Optech #436 : Revue Spéciale Année 2026'
 permalink: /fr/newsletters/2026/12/18/
 name: 2026-12-18-newsletter-fr
 slug: 2026-12-18-newsletter-fr
 type: newsletter
 layout: newsletter
 lang: fr
-excerpt: The ninth annual Bitcoin Optech Year-in-Review special summarizes notable developments in Bitcoin during all of 2026.
+excerpt: >
+  Ce neuvième bilan annuel de Bitcoin Optech revient sur les principales avancées de Bitcoin en 2026.
 ---
-{{page.excerpt}} C'est la suite de nos résumés de [2018][yirs 2018], [2019][yirs 2019], [2020][yirs 2020], [2021][yirs 2021], [2022][yirs
-2022], [2023][yirs 2023], [2024][yirs 2024], et [2025][yirs 2025].
+{{page.excerpt}} Il fait suite à nos bilans de [2018][yirs 2018], [2019][yirs 2019], [2020][yirs 2020], [2021][yirs 2021], [2022][yirs
+2022], [2023][yirs 2023], [2024][yirs 2024] et [2025][yirs 2025].
 
 ## Sommaire
 
@@ -39,7 +40,7 @@ excerpt: The ninth annual Bitcoin Optech Year-in-Review special summarizes notab
   * [Empreinte des nœuds](#fingerprinting)
   * [Partage de l'ensemble UTXO en P2P](#utxosetsharing)
   * [Messages signés génériques BIP322](#bip322)
-  * [Perforation de trou TCP](#holepunching)
+  * [Traversée de NAT par TCP hole punching](#holepunching)
 * Juin
   * [Testnet5](#bip95)
 * Juillet
@@ -47,9 +48,9 @@ excerpt: The ninth annual Bitcoin Optech Year-in-Review special summarizes notab
   * [Agrégation de signatures inter-entrées](#cisa)
   * [Offres BOLT12](#offers)
 * Août
-  * [Relais d'extrémité périmée](#staletiprelay)
+  * [Relais des pointes de chaîne périmées](#staletiprelay)
   * [Binaires statiques de Bitcoin Core](#staticbinaries)
-  * [Protection contre la relecture sur adhésion volontaire](#replayprotection)
+  * [Protection facultative contre le rejeu](#replayprotection)
   * [Mode maintenance de HWI](#hwi)
 * Septembre
   * [Babilonia et Shielded Bitcoin](#privacyprotocols)
@@ -94,8 +95,9 @@ excerpt: The ninth annual Bitcoin Optech Year-in-Review special summarizes notab
 - **Négociation de fonctionnalités P2P :** Anthony Towns a [proposé][news386 feature] un unique message P2P `feature`, envoyé entre
   `version` et `verack`, pour annoncer et négocier des fonctionnalités optionnelles. Il est conçu pour permettre aux implémentations
   d'étendre le protocole P2P sans coordonner une augmentation de version. La proposition a été publiée sous la forme de [BIP434][] et
-  [implémentée][news410 bip434] dans Bitcoin Core 32.1, qui n'annonce encore aucune fonctionnalité. Le [relais d'extrémité
-  périmée](#staletiprelay) s'appuie dessus, tout comme le brouillon [BIP333][] de Towns, qui [permet][news426 aliases] à chaque pair de
+  [implémentée][news410 bip434] dans Bitcoin Core 32.1, qui n'annonce encore aucune fonctionnalité. Le [relais des pointes de
+  chaîne périmées](#staletiprelay) s'appuie dessus, tout comme le brouillon [BIP333][] de Towns, qui [permet][news426 aliases] à chaque pair
+  de
   choisir ses propres identifiants de type de message sur un octet pour le [transport P2P v2][topic v2 p2p transport].
 
 {:#cosigners}
@@ -115,7 +117,7 @@ excerpt: The ninth annual Bitcoin Optech Year-in-Review special summarizes notab
   Network intitulée "A Mathematical Theory of Payment Channel Networks". Dans ce travail, Pickhardt fournit un cadre géométrique pour
   analyser plusieurs phénomènes observables sur Lightning, tels que l'épuisement des canaux et les inefficacités de capital, et la manière
   dont ils sont interconnectés. Sur la base des conclusions tirées de son étude, Pickhardt a lancé une discussion sur la possibilité que le
-  [protocole Ark][topic ark] soit davantage utilisé comme [usines à canaux][topic channel factories] pour améliorer l'efficacité de
+  [protocole Ark][topic ark] soit davantage utilisé comme [usine à canaux][topic channel factories] pour améliorer l'efficacité de
   Lightning plutôt que comme solution de paiement pour l'utilisateur final (voir le [Bulletin #387][news387 channel factories]). Plus tard,
   en août, 8144225309 a publié une implémentation de SuperScalar, la conception d'usine à canaux de ZmnSCPxj (voir le [Bulletin
   #419][news419 superscalar]).
@@ -148,8 +150,9 @@ excerpt: The ninth annual Bitcoin Optech Year-in-Review special summarizes notab
 {:#opreturnstats}
 
 - **Statistiques OP_RETURN :** Après que Bitcoin Core 30.0 a [assoupli][yir25 opreturn] ses limites de relais par défaut sur les sorties
-  OP_RETURN, Anthony Towns a [publié][news393 opreturn] en février des statistiques sur leur utilisation sur environ 20 000 blocs couvrant
-  la version. Sur 24,4 millions de transactions comportant de telles sorties, 396 dépassaient l'ancienne limite de 83 octets, représentant
+  OP_RETURN, Anthony Towns a [publié][news393 opreturn] en février des statistiques sur leur utilisation dans environ 20 000 blocs minés
+  avant et après la sortie de cette version. Sur 24,4 millions de transactions comportant de telles sorties, 396 dépassaient l'ancienne
+  limite de 83 octets, représentant
   0,44 % des données OP_RETURN, et 61 en avaient plus d'une. Deux propositions de consensus sur les données embarquées, BIP110 et SegData,
   sont couvertes dans le [résumé sur les soft forks](#softforks).
 
@@ -231,7 +234,7 @@ des attaquants distants non authentifiés, qui l'ont utilisée pour voler des fo
 une réorganisation de bloc supprimait ensuite la transaction de fermeture, un pair pouvait confirmer une transaction d'engagement révoquée
 et vider le canal sans être pénalisé. La divulgation et notre couverture initiale indiquaient que 0.20.0 incluait le correctif, mais un
 rétroport a été [annulé][lnd 10523] avant 0.20.1, et le correctif n'a été publié pour la première fois que dans 0.21.0. Les utilisateurs des
-versions 0.20 devraient mettre à niveau.
+versions 0.20 devraient mettre à jour leur logiciel.
 
 De la fin août à novembre, plusieurs divulgations ont décrit des moyens pour un pair de faire planter un nœud LN, souvent sans même
 nécessiter de canal :
@@ -259,12 +262,14 @@ un splice, négocier à nouveau la même transaction, puis diffuser plus tard un
 ne pouvait plus réclamer les HTLC. [Eclair 0.14.9][news435 eclair] et [LDK 0.2.9][news435 ldk release] ont chacun corrigé un autre bogue qui
 pouvait permettre à un pair de canal d'utiliser un engagement révoqué pour voler la valeur des HTLC.
 
-Bitcoin Core a publié sept avis en octobre et novembre. Les [trois premiers][news429 core] utilisaient la nouvelle politique, ont tous été
-trouvés par Project Loupe, et couvraient deux bogues d'épuisement de mémoire ainsi qu'un débordement de fichier d'annulation considéré comme
-impraticable à exploiter. Antoine Poinsot a ensuite [annoncé][news431 core] trois autres avis pour des bogues corrigés dans 29.2 et 30.0 :
-un bogue de haute gravité pouvant empêcher des mineurs de créer des modèles de blocs après une réorganisation, un bogue qui donnait à
-certains nœuds des permissions de liste blanche à chaque pair entrant [Tor][topic anonymity networks], et un bogue permettant à un pair de
-bloquer le traitement d'un [bloc compact][topic compact block relay]. Enfin, Greg Sanders a [divulgué][news433 orphan] un bogue, signalé par
+Bitcoin Core a publié sept avis en octobre et novembre. Les [trois premiers][news429 core] ont été publiés selon la nouvelle politique.
+Ils portaient sur trois failles découvertes par Project Loupe, dont deux bogues d'épuisement de mémoire et un débordement de fichier
+d'annulation jugé pratiquement inexploitable. Antoine Poinsot a ensuite [annoncé][news431 core] trois autres avis pour des bogues corrigés
+dans 29.2 et 30.0 :
+un bogue de haute gravité pouvant empêcher des mineurs de créer des modèles de blocs après une réorganisation, un bogue qui, sur certains
+nœuds, accordait à tous les pairs entrants via [Tor][topic anonymity networks] les privilèges de la liste blanche et un bogue
+permettant à un pair de bloquer le traitement d'un [bloc compact][topic compact block relay]. Enfin, Greg Sanders a [divulgué][news433
+orphan] un bogue, signalé par
 Project Loupe et indépendamment par stutxo, qui permettait à un pair d'empêcher temporairement un nœud de traiter des blocs et des
 transactions.
 
@@ -307,8 +312,9 @@ l'exploit distant démontré nécessite. Les opérateurs ont toujours besoin d'u
   politique. Misha Komarov a [décrit][news393 pipes] PIPEs v2, qui utilise le chiffrement de témoin pour ne révéler une clé privée que
   lorsqu'une condition est remplie, comme l'existence d'une preuve valide à divulgation nulle de connaissance. La clé provient d'une
   configuration distribuée conçue pour la garder secrète si au moins un participant est honnête. Komarov a qualifié le résultat de
-  [covenant][topic covenants] binaire parce qu'il contrôle si une sortie peut être dépensée mais pas comment, et a [estimé][pipes cost] à
-  environ 100 à 200 dollars de calcul loué par utilisation. Robin Linus a [présenté][news396 binohash] Binohash, une fonction de hachage
+  [covenant][topic covenants] binaire parce qu'il contrôle si une sortie peut être dépensée mais pas comment, et a [estimé][pipes cost]
+  le coût de location de la puissance de calcul à environ 100 à 200 dollars par utilisation. Robin Linus a [présenté][news396 binohash]
+  Binohash, une fonction de hachage
   pour Bitcoin Script avec environ 84 bits de résistance aux collisions. Elle combine le grinding de signatures par preuve de travail avec
   le comportement `FindAndDelete` de l'ancien `OP_CHECKMULTISIG` et, selon l'article, permet une introspection limitée des transactions.
 
@@ -349,7 +355,8 @@ La prise en charge par les portefeuilles a progressé tout au long de l'année :
   charge du paiement vers des adresses de paiements silencieux.
 
 - *Réception :* Sparrow a [ajouté][news410 sparrow] des portefeuilles de réception, y compris pour des dispositifs matériels de signature
-  isolés de l'air, après avoir [ajouté][news397 sparrow] la prise en charge de BIP375 plus tôt dans l'année. [Ibis Wallet][news428 ibis sp]
+  isolés de tout réseau, après avoir [ajouté][news397 sparrow] la prise en charge de BIP375 plus tôt dans l'année. [Ibis Wallet][news428
+  ibis sp]
   a également ajouté la réception, et Bull Bitcoin Mobile a [ajouté][news432 bull sp] l'envoi et la réception expérimentaux.
 
 - *Balayage :* Le serveur Frigate, [couvert][news389 frigate] en janvier, balaie pour le compte des portefeuilles et a [gagné][news401
@@ -373,10 +380,10 @@ manque une preuve de sécurité. Un article contenant des preuves est en cours d
 
 {:#payjoinadoption}
 
-- **Payjoin :** Armin Sabouri a [analysé][news399 payjoin] comment des différences entre les portefeuilles du dépensier et du destinataire
+- **Payjoin :** Armin Sabouri a [analysé][news399 payjoin] comment des différences entre les portefeuilles du payeur et du destinataire
   peuvent permettre à un observateur de répartir les entrées et les sorties d'une transaction [payjoin][topic payjoin] par propriétaire et
   potentiellement de retrouver le montant du paiement. [BIP77][], la version asynchrone du protocole, a été [mis à jour][news409 bip77] pour
-  spécifier comment un destinataire répond à un dépensier qui ne prend en charge que le [BIP78][] d'origine. Payjoin Dev Kit a
+  spécifier comment un destinataire répond à un payeur qui ne prend en charge que le [BIP78][] d'origine. Payjoin Dev Kit a
   [publié][news419 pdk] sa première version stable avec les deux protocoles, et Bull Bitcoin a [rendu][news432 bull] payjoin par défaut pour
   les ordres d'échange depuis son portefeuille mobile. BTCPay Server a [supprimé][news435 btcpay] sa prise en charge de BIP78, citant un
   risque de paiements en double et le passage des portefeuilles à BIP77.
@@ -470,7 +477,7 @@ manque une preuve de sécurité. Un article contenant des preuves est en cours d
 
 {:#holepunching}
 
-- **Perforation de trou TCP :** 0xB10C a [suggéré][news406 holepunch] la perforation de trou TCP, dans laquelle deux nœuds derrière des
+- **Traversée de NAT par TCP hole punching :** 0xB10C a [suggéré][news406 holepunch] le TCP hole punching. Deux nœuds derrière des
   routeurs domestiques ouvrent des connexions l'un vers l'autre au même moment de sorte que chaque routeur laisse passer le trafic de
   l'autre. Cela faisait suite à des données indiquant que [l'activation][news365 natpmp] du transfert de port automatique par défaut dans
   Bitcoin Core 30.0 n'avait pas rendu beaucoup plus de nœuds domestiques joignables. Davantage de nœuds honnêtes joignables pourraient
@@ -503,7 +510,8 @@ priorité absolue.
 
   Conduition a [rapporté][news391 slhdsa] qu'une vérification optimisée de signatures basées sur le hachage SLH-DSA avait des performances à
   peu près comparables, sous charge, à la vérification schnorr monothread. Des développeurs ont [comparé][news412 lattice] les schémas basés
-  sur le hachage à des schémas sur réseau plus petits tels que [Falcon][news391 falcon], et Conduition a [écrit][news399 isogeny] que les
+  sur le hachage à des schémas plus compacts fondés sur les réseaux euclidiens, tels que [Falcon][news391 falcon], et Conduition a
+  [écrit][news399 isogeny] que les
   schémas basés sur les isogénies sont encore plus petits et pourraient préserver la dérivation de style BIP32. Pieter Wuille a
   [décrit][news412 bop2] BoP-2, qui combine schnorr avec un schéma post-quantique de sorte que quelqu'un qui casse l'un ou l'autre ne puisse
   pas modifier la signature combinée. Conduition a [listé][news434 stack] des options pour des signatures dépassant la limite de 520 octets
@@ -540,8 +548,8 @@ priorité absolue.
   la clé publique ou le script sont déjà sur chaîne. Tadge Dryja a [décrit][news434 framework] un dilemme dans la récupération des pièces
   dont les propriétaires ne sont pas préparés. Exiger la preuve d'un secret contrôlant à lui seul les pièces, tel qu'une seed BIP32, détruit
   les pièces qui n'en dérivent pas, y compris chaque sortie antérieure à l'existence de BIP32. Accepter des informations qui n'ont
-  simplement pas été publiées, comme la clé publique derrière une adresse hachée, permet le vol par quiconque à qui le propriétaire l'a
-  partagée.
+  simplement pas été publiées, comme la clé publique derrière une adresse hachée, permet à toute personne avec qui le propriétaire a partagé
+  ces informations de voler les fonds.
 
   Jameson Lopp a [examiné][news408 game] les incitations des acteurs du marché si un attaquant obtenait soudainement de grandes quantités de
   bitcoin, et la proposition [Hourglass][news395 hourglass] mise à jour vise à limiter cet impact en autorisant une dépense P2PK par bloc
@@ -573,7 +581,7 @@ d'ici fin janvier 2027 des propositions pour un schéma de signature, son intég
 
 Quatre jours après la déclaration, ses signataires et un autre développeur ont publié une conception de haut niveau (voir [Conception de
 mise à niveau cryptographique](#cryptoupgrade)) dont la préoccupation immédiate n'est pas un ordinateur quantique mais l'érosion de la
-confiance dans secp256k1 à la suite de ces rapports. Telle que d'abord publiée, elle utilisait un type de sortie de style P2MR, SHRINCS
+confiance dans secp256k1 à la suite de ces rapports. Dans sa version initiale, elle utilisait un type de sortie de style P2MR, SHRINCS
 comme schéma de signature de long terme, et un déclencheur sur ses dépenses sur courbe elliptique, qui utilisent la courbe plus grande
 P-521. Le déclencheur ne se serait appliqué qu'au nouveau type de sortie, et les auteurs ont écrit qu'en tant que groupe, ils ne prennent
 pas position sur le gel ou la destruction des pièces vulnérables. Après de nombreuses objections, le groupe a abandonné le déclencheur dans
@@ -600,7 +608,7 @@ discussions actives au moment de la rédaction.
 ## Résumé 2026 : Propositions de soft fork
 
 Ce résumé couvre les propositions de changement de consensus de l'année autres que les propositions post-quantiques, qui se trouvent dans le
-[résumé quantique](#quantum), et l'agrégation de signatures inter-entrées, qui a [son propre élément](#cisa).
+[résumé quantique](#quantum), et l'agrégation de signatures inter-entrées, qui fait l’objet d’une [section distincte](#cisa).
 
 - *Nettoyage du consensus :* La proposition de [nettoyage du consensus][topic consensus cleanup] ([BIP54][]) a été [implémentée][news392
   inquisition] dans Bitcoin Inquisition et est appliquée dès le bloc 1 sur [testnet5](#bip95). Antoine Poinsot a [démontré][news403 slow]
@@ -680,9 +688,9 @@ Ce résumé couvre les propositions de changement de consensus de l'année autre
 
 - **Offres BOLT12 :** En juillet, les [preuves de payeur][topic proof of payment] ont été [ajoutées][news416 proofs] à la spécification
   BOLT12 des [offres][topic offers], qui avait été [fusionnée][yir24 offers] en 2024. Une préimage de paiement prouve qu'une facture a été
-  payée mais pas par qui. Une preuve de payeur prouve aussi que le dépensier a demandé la facture et peut omettre certains champs de la
+  payée mais pas par qui. Une preuve de payeur prouve aussi que le payeur a demandé la facture et peut omettre certains champs de la
   facture. Plus tôt, BLIP42 a [spécifié][news406 contacts] comment une demande de facture peut transporter un secret de contact et l'offre
-  propre du dépensier, permettant au destinataire de reconnaître des contacts connus et de les payer en retour. LND a [commencé][news410
+  propre du payeur, permettant au destinataire de reconnaître des contacts connus et de les payer en retour. LND a [commencé][news410
   lnd] à implémenter les offres et, en décembre, avait [fusionné][news435 lnd] la prise en charge de la réception des paiements d'offres,
   désactivée par défaut, mais pas du paiement des offres.
 
@@ -690,8 +698,9 @@ Ce résumé couvre les propositions de changement de consensus de l'année autre
 
 {:#staletiprelay}
 
-- **Relais d'extrémité périmée :** Ram et w0xlt ont [proposé][news417 staletip] un message P2P `staletip` sur adhésion volontaire, négocié
-  avec [BIP434](#featurenegotiation), pour annoncer des extrémités récentes de chaînes périmées. Le taux de blocs périmés [indique][yir25
+- **Relais des pointes de chaîne périmées :** Ram et w0xlt ont [proposé][news417 staletip] un message P2P `staletip` facultatif, négocié
+  avec [BIP434](#featurenegotiation), pour annoncer les pointes de chaîne récemment devenues obsolètes. Le taux de blocs périmés
+  [indique][yir25
   stalerates] la qualité de propagation des blocs, mais il est difficile à mesurer car un bloc cesse d'être relayé dès qu'un bloc concurrent
   l'emporte. Chaque annonce transporte les en-têtes de la branche périmée et indique si l'émetteur servira les données du bloc. La
   proposition a été [publiée][news423 staletip] sous la forme du brouillon [BIP332][]. Antoine Poinsot a [suggéré][news432 staletip] de ne
@@ -710,8 +719,8 @@ Ce résumé couvre les propositions de changement de consensus de l'année autre
 
 {:#replayprotection}
 
-- **Protection contre la relecture sur adhésion volontaire :** À la suite de la tentative d'activation infructueuse de [BIP110](#softforks),
-  Moonsettler a [proposé][news420 replay] une protection contre la relecture sur adhésion volontaire, une façon de rendre une transaction
+- **Protection facultative contre le rejeu :** À la suite de la tentative d'activation infructueuse de [BIP110](#softforks),
+  Moonsettler a [proposé][news420 replay] une protection facultative contre le rejeu, qui rendrait une transaction
   valide d'un seul côté d'une scission de chaîne. La transaction s'engagerait sur le hash d'un bloc antérieur dans son [annex taproot][topic
   annex] et ne serait valide que sur une chaîne contenant ce bloc. Sjors Provoost a ensuite [prototypé][news430 replay] une variante
   utilisant une nouvelle version de witness. Son annex désigne un bloc par sa hauteur, et les signatures s'engagent sur le hash de ce bloc
@@ -849,7 +858,8 @@ utilisant le même serveur Ark.
   parties tels qu'une partie d'échecs à l'intérieur d'un canal LN, avec des litiges réglés onchain dans un nombre constant de transactions.
   Un comité atteste que chaque coup signé a été publié à temps, de sorte qu'un joueur qui bloque peut être pénalisé, mais une majorité de
   ses membres s'entendant avec l'un des joueurs pourrait voler des fonds. Le [Lichen][news428 lichen] de Gibson remplace le comité par un
-  litige [BitVMX][topic acc] onchain. Il permet aux utilisateurs d'une couche 2 de racheter en bitcoin les jetons d'un émetteur unique sans
+  litige [BitVMX][topic acc] onchain. Il permet aux utilisateurs d'une couche 2 de convertir en bitcoins les jetons d'un émetteur unique
+  sans
   faire confiance à cet émetteur, jusqu'au montant verrouillé dans leur contrat avec lui. Gibson a ensuite [signalé][lichen update] avoir
   remplacé le litige par BABE, qui utilise des circuits brouillés et prend environ cinq transactions au lieu de plus de 20.
 
@@ -871,7 +881,8 @@ utilisant le même serveur Ark.
 - **Signature anti-exfiltration :** Un dispositif matériel de signature compromis peut divulguer sa seed via les nonces qu'il choisit pour
   des signatures autrement valides. En novembre, Connor Avila a [publié][news431 antiexfil] deux brouillons de BIP pour standardiser la
   [signature résistante à l'exfiltration][topic exfiltration-resistant signing], que certains appareils prennent déjà en charge. Le premier
-  spécifie un protocole en deux tours pour [schnorr][topic schnorr signatures] et ECDSA dans lequel le logiciel hôte contribue de l'aléa à
+  spécifie un protocole en deux tours pour [schnorr][topic schnorr signatures] et ECDSA dans lequel le logiciel hôte ajoute une part d’aléa
+  à
   chaque nonce et vérifie que l'appareil l'a utilisé. Le second ajoute des champs [PSBT][topic psbt] pour l'exécuter. [BIP461][news424
   bip461], fusionné en septembre, spécifie à la place une signature ECDSA déterministe, de sorte qu'une divergence entre deux signataires
   indépendants recevant la même clé et le même message révèle un écart.
@@ -907,19 +918,25 @@ utilisant le même serveur Ark.
   de blocs. L'implémentation de référence de Stratum v2 a ensuite commencé à utiliser la méthode de soumission. Eric Price a
   [analysé][news423 vardiff] comment un logiciel de pool qui n'ajuste la difficulté de part d'un mineur que lorsque des parts arrivent peut
   maintenir trop haute la difficulté d'un mineur qui ralentit. En décembre, mutatrum a [publié][news435 local] un brouillon de BIP pour
-  Stratum Local, un protocole permettant de miner contre son propre nœud sur un réseau local de confiance au moyen de cette interface.
+  Stratum Local, un protocole permettant de miner en utilisant son propre nœud sur un réseau local de confiance au moyen de cette interface.
 
 <div markdown="1" class="callout" id="optech">
 
 ## Résumé 2026 : Bitcoin Optech
 
-{% comment %}<!-- Numbers as of 2026-12-17: les bulletins through #435, podcast
-episodes through the #435 recap. Words count the 50 weekly les bulletins only, not this file, as in 2025.
+{% comment %}<!-- Numbers as of 2026-12-17: newsletters through #435, podcast
+episodes through the #435 recap.  Words count the 50 weekly newsletters only,
+not this file, as in 2025.
 
-wc -w of _posts/en/newsletters/2026-* without this file (1 book page = 350 words, rounded to the nearest 25 pages) ls
-_posts/{cs,fr,ja,pt,zh}/les bulletins/2026-* | wc -l podcast hours: sum itunes:duration for 2026 items in
-https://anchor.fm/s/d9918154/podcast/rss transcript words: wc -w of the Transcription sections in _posts/en/podcast/2026-* guests: the
-"joined by" line of each _posts/en/podcast/2026-* page -->{% endcomment %}
+wc -w of _posts/en/newsletters/2026-* without this file (1 book page = 350
+words, rounded to the nearest 25 pages)
+ls _posts/{cs,fr,ja,pt,zh}/newsletters/2026-* | wc -l
+podcast hours: sum itunes:duration for 2026 items in
+  https://anchor.fm/s/d9918154/podcast/rss
+transcript words: wc -w of the Transcription sections in
+  _posts/en/podcast/2026-*
+guests: the "joined by" line of each _posts/en/podcast/2026-* page
+-->{% endcomment %}
 
 Au cours de la neuvième année d'Optech, nous avons publié 50 [bulletins][] hebdomadaires et ce numéro spécial de rétrospective annuelle. Au
 total, Optech a publié cette année plus de 105 000 mots en anglais sur la recherche et le développement des logiciels Bitcoin, soit
@@ -928,8 +945,9 @@ l'équivalent approximatif d'un livre de 300 pages.
 Chaque bulletin a été traduit en chinois, en français et en japonais, d'autres langues recevant également des traductions, pour un total de
 plus de 170 traductions en 2026.
 
-De plus, chaque bulletin de cette année a été accompagné d'un épisode de [podcast][], totalisant plus de 70 heures de format audio et plus
-de 550 000 mots de transcription. Beaucoup des principaux contributeurs de Bitcoin ont été invités dans l'émission, certains à plus d'un
+De plus, chaque bulletin de cette année a été accompagné d'un épisode de [podcast][]. Ces épisodes représentent plus de 70 heures
+d'écoute et plus de 550 000 mots de transcription. Beaucoup des principaux contributeurs de Bitcoin ont été invités dans l'émission,
+certains à plus d'un
 épisode, pour un total de 83 invités uniques en 2026 :
 
 - 0xB10C (x2)
@@ -1025,7 +1043,8 @@ de 550 000 mots de transcription. Beaucoup des principaux contributeurs de Bitco
 - **Conception de mise à niveau cryptographique :** En décembre, quatre jours après que neuf développeurs ont fait des signatures
   post-quantiques leur [priorité absolue](#quantum), Antoine Poinsot a [publié][news435 design] une conception de haut niveau provenant des
   mêmes neuf développeurs et d'un autre développeur pour un type de sortie permettant aux utilisateurs de migrer hors de secp256k1. À
-  l'instar de [BIP360][] P2MR, il s'engage sur un arbre merkle de scripts. Telle que d'abord publiée, les feuilles d'une version exigeaient
+  l'instar de [BIP360][] P2MR, il s'engage sur un arbre merkle de scripts. Dans la proposition initiale, les feuilles d’une version
+  exigeaient
   une signature du schéma basé sur le hachage SHRINCS, seule ou conjointement avec une signature pour la plus grande courbe elliptique
   P-521. Les feuilles de l'autre version acceptaient des signatures P-521 sans SHRINCS, préservant de petites signatures et la dérivation de
   clés publiques de style BIP32 tant que les courbes elliptiques restent sûres. Ces feuilles pouvaient plus tard être désactivées, donc les
@@ -1035,7 +1054,7 @@ de 550 000 mots de transcription. Beaucoup des principaux contributeurs de Bitco
 
   Après des objections selon lesquelles la conception ne faisait aucun usage de secp256k1, les deux versions de feuilles ont gagné des
   options exigeant une signature secp256k1 en plus d'une signature P-521, mais aucun chemin ne repose sur secp256k1 seul. De nombreuses
-  réponses se sont opposées au caractère obligatoire du déclencheur. Pieter Wuille a soutenu qu'un déclencheur sur adhésion volontaire ne
+  réponses se sont opposées au caractère obligatoire du déclencheur. Pieter Wuille a soutenu qu'un déclencheur facultatif ne
   serait pas adopté assez largement pour éviter une dépendance de long terme à P-521, et Salvatore Ingala en a suggéré un que les
   portefeuilles adopteraient par défaut, puisque l'adhésion ne coûte rien aux utilisateurs. Parmi les alternatives proposées, Jesse Posner a
   suggéré un premier soft fork avec seulement P2MR et SHRINCS. Le 17 décembre, le groupe a [publié][waystone] une proposition révisée,
@@ -1043,23 +1062,39 @@ de 550 000 mots de transcription. Beaucoup des principaux contributeurs de Bitco
   de la rédaction, les brouillons de propositions des développeurs étant attendus pour fin janvier 2027.
 
 *Nous remercions tous les contributeurs Bitcoin nommés ci-dessus, ainsi que les nombreux autres dont le travail a été tout aussi important,
-pour une nouvelle année incroyable de développement de Bitcoin. Le bulletin Optech reviendra à son calendrier habituel de publication le
-vendredi le 1er janvier.*
+pour une nouvelle année incroyable de développement de Bitcoin. Le bulletin Optech reprendra son rythme de publication habituel le vendredi 1er janvier.*
 
 <style>
 #optech ul {
-max-width: 800px; display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; justify-content: center; }
+  max-width: 800px;
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+}
 
 #optech li {
-flex: 1 0 220px; max-width: 220px; box-sizing: border-box; padding: 5px; margin: 5px; }
+  flex: 1 0 220px;
+  max-width: 220px;
+  box-sizing: border-box;
+  padding: 5px;
+  margin: 5px;
+}
 
 @media (max-width: 720px) {
   #optech li {
-flex-basis: calc(50% - 10px); } }
+    flex-basis: calc(50% - 10px);
+  }
+}
 
 @media (max-width: 360px) {
   #optech li {
-flex-basis: calc(100% - 10px); } } </style>
+    flex-basis: calc(100% - 10px);
+  }
+}
+</style>
 
 {% assign current_epoch_time = site.time | date: "%s" %}
 {% assign recap_epoch_time = "2026-12-22 17:30" | date: "%s" %}
@@ -1328,7 +1363,7 @@ Spaces][recap space] à 17h30 UTC le 22 décembre. La discussion est également 
 [news423 vardiff]: /fr/newsletters/2026/09/18/#controleurs-vardiff-qui-laissent-de-cote-les-mineurs-ralentis
 [news435 local]: /fr/newsletters/2026/12/11/#projet-de-bip-pour-un-protocole-de-minage-local
 [news435 design]: /fr/newsletters/2026/12/11/#conception-d-une-mise-a-niveau-de-la-cryptographie-de-bitcoin
-[les bulletins]: /fr/newsletters/
+[bulletins]: /fr/newsletters/
 [news429 policy]: /fr/newsletters/2026/10/30/#mise-a-jour-de-la-politique-de-securite-de-bitcoin-core
 [news420 cln embargo]: /fr/newsletters/2026/08/28/#preparez-vous-a-une-prochaine-version-de-securite-de-core-lightning
 [news424 cln]: /fr/newsletters/2026/09/25/#core-lightning-26-06-8
